@@ -1,0 +1,8 @@
+{
+  "name": "pumpfree",
+  "private": true,
+  "scripts": {
+    "start": "npx --yes serve -s . -l 3000",
+    "dev": "npx --yes serve -s . -l 3000"
+  }
+}

@@ -127,6 +127,12 @@ a {
   top: 50%;
   z-index: 20;
   transform: translateY(-50%);
+  transition: opacity 0.3s var(--ease);
+}
+
+body.on-end .rail {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .rail ol {
@@ -181,6 +187,11 @@ a {
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
   touch-action: pan-y;
+  scrollbar-width: none;
+}
+
+.book::-webkit-scrollbar {
+  display: none;
 }
 
 .book:focus {
@@ -190,34 +201,41 @@ a {
 .panel {
   min-height: 100dvh;
   min-height: 100svh;
+  width: 100%;
   scroll-snap-align: start;
   scroll-snap-stop: always;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: calc(var(--bar) + 8px) 20px calc(28px + var(--safe-b));
-  padding-left: max(20px, var(--safe-l));
-  padding-right: max(36px, calc(28px + var(--safe-r)));
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  padding-top: calc(var(--bar) + 8px);
+  padding-bottom: calc(28px + var(--safe-b));
+  padding-left: max(24px, var(--safe-l));
+  padding-right: max(24px, var(--safe-r));
 }
 
 .stage {
-  width: min(100%, 720px);
+  box-sizing: border-box;
+  width: min(92vw, 520px);
+  max-width: 520px;
   margin-inline: auto;
+  justify-self: center;
   position: relative;
 }
 
 .page {
   display: grid;
   gap: 14px;
+  width: 100%;
 }
 
 .art-well {
   position: relative;
-  margin: 0;
+  margin: 0 auto;
+  width: 100%;
   overflow: visible;
   background: var(--ink);
   aspect-ratio: 3 / 4;
-  max-height: min(68vh, 720px);
+  max-height: min(62vh, 640px);
 }
 
 .art-well img {
@@ -282,59 +300,6 @@ a {
 .panel.is-in .ink.inner {
   stroke-dashoffset: 0;
   transition: stroke-dashoffset 1.4s 0.12s var(--ease);
-}
-
-.corners {
-  position: absolute;
-  inset: -10px;
-  z-index: 4;
-  pointer-events: none;
-  color: var(--steel);
-}
-
-.corners .c {
-  position: absolute;
-  width: 54px;
-  height: 28px;
-  opacity: 0;
-  transition: opacity 0.5s var(--ease), transform 0.7s var(--ease);
-}
-
-.corners .tl {
-  top: -2px;
-  left: -2px;
-  transform: rotate(-8deg) translate(-8px, -6px);
-}
-
-.corners .tr {
-  top: -2px;
-  right: -2px;
-  transform: rotate(172deg) translate(-8px, -6px);
-}
-
-.corners .bl {
-  bottom: -2px;
-  left: -2px;
-  transform: rotate(8deg) translate(-8px, 6px);
-}
-
-.corners .br {
-  bottom: -2px;
-  right: -2px;
-  transform: rotate(188deg) translate(-8px, 6px);
-}
-
-.panel.is-in .corners .c {
-  opacity: 1;
-  transform: none;
-}
-
-.panel.is-in .corners .tr {
-  transform: rotate(180deg);
-}
-
-.panel.is-in .corners .br {
-  transform: rotate(180deg);
 }
 
 .plate {
@@ -573,22 +538,28 @@ a {
   --y: 64px;
 }
 
+.panel-finale {
+  align-content: center;
+  padding-bottom: calc(88px + var(--safe-b));
+}
+
 .panel-finale .stage {
-  width: min(100%, 920px);
+  width: min(92vw, 520px);
+  max-width: 520px;
 }
 
 .finale {
   grid-template-columns: 1fr;
-  gap: 16px;
+  gap: 10px;
 }
 
 .finale-art {
-  max-height: min(32vh, 280px);
-  aspect-ratio: 16 / 9;
+  max-height: min(24vh, 200px);
+  aspect-ratio: 3 / 4;
 }
 
 .buy {
-  padding: 20px 18px 22px;
+  padding: 16px 16px 18px;
   background: #101214;
   border: 1px solid var(--line);
   position: relative;
@@ -608,10 +579,10 @@ a {
 }
 
 .buy-logo {
-  width: 72px;
-  height: 72px;
+  width: 48px;
+  height: 48px;
   object-fit: contain;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .ticker {
@@ -633,28 +604,23 @@ a {
 
 .venues {
   display: grid;
-  gap: 10px;
-  margin-top: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
 }
 
 .venue {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 52px;
-  padding: 0 16px;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 10px 14px;
   border: 1px solid var(--line);
   background: #0c0e10;
   color: var(--paper);
   text-decoration: none;
   font-weight: 500;
-  letter-spacing: 0.04em;
-}
-
-.venue small {
-  color: var(--muted);
-  font-weight: 400;
-  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-align: center;
 }
 
 .venue.is-live:hover,
@@ -666,6 +632,10 @@ a {
 .venue.is-wait {
   cursor: default;
   opacity: 0.7;
+}
+
+.contract[hidden] {
+  display: none !important;
 }
 
 .contract {
@@ -696,10 +666,11 @@ a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  margin-top: 8px;
+  margin-top: 10px;
   color: var(--mint);
   text-decoration: none;
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .grain {
@@ -712,30 +683,8 @@ a {
 }
 
 @media (min-width: 880px) {
-  .finale {
-    grid-template-columns: 0.9fr 1.1fr;
-    align-items: stretch;
-  }
-
-  .finale-art {
-    max-height: none;
-    aspect-ratio: 3 / 4;
-    height: 100%;
-  }
-
-  .buy {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 36px 32px;
-  }
-
-  .venues {
-    grid-template-columns: 1fr;
-  }
-
   .art-well {
-    max-height: min(72vh, 760px);
+    max-height: min(62vh, 640px);
   }
 
   .x-link span {
@@ -745,7 +694,7 @@ a {
 
 @media (max-height: 760px) {
   .finale-art {
-    max-height: 18vh;
+    max-height: 26vh;
   }
 
   .buy-logo {
@@ -785,7 +734,6 @@ a {
 
   .panel {
     padding-bottom: calc(64px + var(--safe-b));
-    padding-right: max(20px, var(--safe-r));
   }
 
   .art-well {
@@ -818,7 +766,6 @@ a {
   .art-well img,
   .plate,
   .buy,
-  .corners .c,
   .loose {
     opacity: 1 !important;
     transform: none !important;

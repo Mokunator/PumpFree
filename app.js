@@ -19,14 +19,16 @@
     var i = Math.max(0, Math.min(panels.length - 1, index));
     var node = panels[i];
     if (!node) return;
-    node.scrollIntoView({
+    book.scrollTo({
+      top: node.offsetTop,
       behavior: instant || reduce ? "auto" : "smooth",
-      block: "start",
     });
+    setCurrent(i);
   }
 
   function setCurrent(index) {
     current = index;
+    document.body.classList.toggle("on-end", index === panels.length - 1);
     panels.forEach(function (panel, i) {
       panel.classList.toggle("is-in", i === index);
     });
@@ -131,19 +133,13 @@
         link.href = venue.href(mint);
         link.target = "_blank";
         link.rel = "noopener noreferrer";
-        link.innerHTML =
-          "<span>" +
-          venue.name +
-          "</span><small>Buy PumpFree</small>";
+        link.textContent = venue.name;
         root.appendChild(link);
       } else {
         var wait = document.createElement("div");
         wait.className = "venue is-wait";
         wait.setAttribute("aria-disabled", "true");
-        wait.innerHTML =
-          "<span>" +
-          venue.name +
-          "</span><small>Opens when the coin is live</small>";
+        wait.textContent = venue.name;
         root.appendChild(wait);
       }
     });
