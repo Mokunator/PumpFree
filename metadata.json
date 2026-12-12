@@ -1,0 +1,10 @@
+{
+  "name": "PumpFree",
+  "symbol": "PumpFree",
+  "description": "PumpFree. Tradable outside the Pump ecosystem.",
+  "image": "https://raw.githubusercontent.com/Mokunator/PumpFree/main/assets/logo.png",
+  "external_url": "https://x.com/freefrompump",
+  "extensions": {
+    "twitter": "https://x.com/freefrompump"
+  }
+}
