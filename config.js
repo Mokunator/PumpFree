@@ -1,7 +1,7 @@
 window.PUMPFREE = {
   name: "PumpFree",
   ticker: "PumpFree",
-  mint: "",
+  mint: "DY64TFQkizGCYSzS5tsmCDyQJSYEKNmKt4DbAwyUNK5R",
   x: "https://x.com/freefrompump",
   venues: [
     {
@@ -9,20 +9,6 @@ window.PUMPFREE = {
       name: "Jupiter",
       href: function (mint) {
         return "https://jup.ag/swap/SOL-" + mint;
-      },
-    },
-    {
-      id: "axiom",
-      name: "Axiom",
-      href: function (mint) {
-        return "https://axiom.trade/t/" + mint;
-      },
-    },
-    {
-      id: "based",
-      name: "Based",
-      href: function (mint) {
-        return "https://based.one/";
       },
     },
   ],

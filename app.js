@@ -145,7 +145,7 @@
     });
     if (status) {
       status.textContent = mint
-        ? "Buy on Jupiter, Axiom, or Based. Pump is closed."
+        ? "Buy on Jupiter. Pump is closed."
         : "Trading opens when the coin is live.";
     }
     if (contract && copyBtn) {
